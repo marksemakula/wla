@@ -38,6 +38,11 @@ to the address in `EMAIL` for the visitor to review and send.
 `dist/` is a static site. `vercel.json` serves `index.html` for every path and
 sends the addresses of the previous womenlensafrica.org site to their new pages.
 
+## Photographs
+
+Each large photograph has two files: the full one, about 2,200 pixels wide, and a
+`-small` one, 1,200 pixels wide, for phones. Both are listed in `src/content/photos.ts`.
+
 ## Design rules
 
 - Square corners on every box, flat colours only, no gradients; the only background pattern is the faint scattered lenses behind the home page projects

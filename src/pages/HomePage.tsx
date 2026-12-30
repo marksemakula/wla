@@ -1,18 +1,21 @@
 import { Link } from 'react-router'
-import fieldwork from '../assets/fieldwork.webp'
-import groupWork from '../assets/digital-skills.webp'
 import { Aperture } from '../components/Aperture'
 import { CallToAction } from '../components/CallToAction'
 import { LensPattern } from '../components/LensPattern'
+import { Picture } from '../components/Picture'
 import { ProjectStatus } from '../components/ProjectStatus'
 import { CREATIVE_FORMS } from '../content/about'
 import { SDG_TARGET } from '../content/impact'
 import { ARTICLES } from '../content/news'
+import { DIGITAL_SKILLS, FIELDWORK } from '../content/photos'
 import { PROJECTS } from '../content/projects'
 import { CONTACT_PATH } from '../content/site'
 import { usePageSetup } from '../lib/usePageSetup'
 
-const HERO_PHOTO = { src: fieldwork, alt: 'Three colleagues reviewing notes outdoors', x: 26, y: 186, width: 942, height: 628 }
+// An SVG image cannot offer the browser a choice of files, so the size is chosen here.
+const isPhone = typeof window !== 'undefined' && window.innerWidth <= 640
+
+const HERO_PHOTO = { src: isPhone ? FIELDWORK.small : FIELDWORK.large, alt: 'Three colleagues reviewing notes outdoors', x: 26, y: 186, width: 942, height: 628 }
 
 export function HomePage() {
   usePageSetup('Women’s and youth voices for sustainable development')
@@ -67,7 +70,7 @@ export function HomePage() {
       </section>
 
       <section className="feature feature-purple">
-        <div className="feature-photo"><img src={groupWork} alt="Participants working in small groups outdoors" className="photo" width="1152" height="768" loading="lazy" /></div>
+        <div className="feature-photo"><Picture photo={DIGITAL_SKILLS} alt="Participants working in small groups outdoors" isLazy /></div>
         <div className="feature-copy">
           <h2 className="heading heading-light">Voice of Youth Africa</h2>
           <p className="lede">An initiative that amplifies youth voices and connects young entrepreneurs to mentorship, investment and growth opportunities.</p>

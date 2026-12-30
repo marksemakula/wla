@@ -1,5 +1,6 @@
 import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
+import { Picture } from '../components/Picture'
 import { ProjectStatus } from '../components/ProjectStatus'
 import { EMAIL } from '../content/contact'
 import { IMPACT_AREAS, PROJECTS } from '../content/projects'
@@ -16,7 +17,7 @@ export function ProjectsPage() {
         <div className="wrap projects">
           {PROJECTS.map(({ slug, title, body, status, photo, alt, focus }) => (
             <article key={slug} id={slug} className="project">
-              <div className="project-photo"><img src={photo} alt={alt} className="photo" style={{ objectPosition: focus }} width="1152" height="768" loading="lazy" /></div>
+              <div className="project-photo"><Picture photo={photo} alt={alt} focus={focus} isLazy /></div>
               <div className="project-copy">
                 <ProjectStatus status={status} />
                 <h2 className="project-title">{title}</h2>

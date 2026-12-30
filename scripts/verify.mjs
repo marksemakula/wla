@@ -29,7 +29,7 @@ const LIVE_SITE_FACTS = [
   'Women in Leadership', 'Content Creation', 'Digital Skills Training', 'Economic Empowerment', 'Edna Piyic', '2025-11-25', 'juqj2Od1UO8', '0029VaappRSGk1FqPr6u121k', 'ZMHWxDkDoLjX6-s2QDD',
 ]
 
-const MAX_ASSET_BYTES = 300 * 1024
+const MAX_ASSET_BYTES = 520 * 1024
 
 const checks = {
   build: () => execSync('npm run build', { stdio: 'inherit' }),
@@ -48,7 +48,7 @@ const checks = {
   },
   weight: () => {
     const heavy = [...listFiles('src/assets'), ...listFiles('public')].filter((path) => statSync(path).size > MAX_ASSET_BYTES)
-    if (heavy.length) throw new Error(`Files over 300 KB: ${heavy.join(', ')}`)
+    if (heavy.length) throw new Error(`Files over 520 KB: ${heavy.join(', ')}`)
   },
 }
 

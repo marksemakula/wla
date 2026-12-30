@@ -1,6 +1,7 @@
-import groupWork from '../assets/digital-skills.webp'
 import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
+import { Picture } from '../components/Picture'
+import { DIGITAL_SKILLS } from '../content/photos'
 import { usePageSetup } from '../lib/usePageSetup'
 
 const AUDIENCES = ['Youth entrepreneurs', 'Innovators', 'Women in agribusiness'] as const
@@ -19,7 +20,7 @@ export function YouthPage() {
             <p className="lede">VOYA is an initiative of Women Lens Africa. It empowers young people by amplifying their voices, promoting youth entrepreneurship and connecting them to opportunities for economic growth.</p>
             <p className="lede">It was established in response to high youth unemployment and the limited opportunities open to young people in marginalised communities. Many have the creativity, resilience and ideas to build successful enterprises, yet lack visibility, mentorship and access to capital.</p>
           </div>
-          <div className="split-half cut-photo"><img src={groupWork} alt="Participants working in small groups outdoors" className="photo" width="1152" height="768" /></div>
+          <div className="split-half cut-photo"><Picture photo={DIGITAL_SKILLS} alt="Participants working in small groups outdoors" /></div>
         </div>
       </section>
 
