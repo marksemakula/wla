@@ -1,87 +1,60 @@
-import type { CSSProperties } from 'react'
 import { BLADES } from './blades'
 
-interface Lens {
-  /** Centre of the lens, as a percentage of the section. */
-  readonly left: number
-  readonly top: number
-  /** Width in pixels on a wide screen. */
-  readonly size: number
-  readonly opacity: number
-}
-
-/** Scattered over the right-hand third only. Each lens is one flat shade, fainter towards the left. */
-const LENSES: readonly Lens[] = [
-  { left: 67.7, top: -0.5, size: 28, opacity: 0.06 },
-  { left: 67.7, top: 32.6, size: 28, opacity: 0.06 },
-  { left: 68.1, top: 76.9, size: 28, opacity: 0.07 },
-  { left: 68.2, top: 21.7, size: 28, opacity: 0.07 },
-  { left: 68.5, top: 91.2, size: 28, opacity: 0.07 },
-  { left: 68.5, top: 40.5, size: 44, opacity: 0.07 },
-  { left: 68.8, top: 49.6, size: 44, opacity: 0.07 },
-  { left: 69.4, top: 100.7, size: 70, opacity: 0.08 },
-  { left: 69.9, top: 69.9, size: 44, opacity: 0.08 },
-  { left: 70.3, top: 9.6, size: 70, opacity: 0.08 },
-  { left: 73.1, top: 58.7, size: 105, opacity: 0.11 },
-  { left: 73.3, top: 46.4, size: 28, opacity: 0.11 },
-  { left: 74.6, top: 83.0, size: 150, opacity: 0.13 },
-  { left: 75.2, top: -0.8, size: 105, opacity: 0.14 },
-  { left: 75.4, top: 98.3, size: 28, opacity: 0.14 },
-  { left: 76.7, top: 28.5, size: 210, opacity: 0.15 },
-  { left: 78.2, top: 49.8, size: 44, opacity: 0.17 },
-  { left: 79.3, top: 101.5, size: 70, opacity: 0.18 },
-  { left: 79.3, top: 69.8, size: 44, opacity: 0.19 },
-  { left: 80.8, top: -0.4, size: 28, opacity: 0.2 },
-  { left: 82.6, top: 9.1, size: 70, opacity: 0.23 },
-  { left: 84.0, top: 100.4, size: 44, opacity: 0.25 },
-  { left: 84.1, top: 85.8, size: 105, opacity: 0.25 },
-  { left: 85.2, top: 37.4, size: 28, opacity: 0.27 },
-  { left: 86.7, top: 16.7, size: 44, opacity: 0.29 },
-  { left: 86.9, top: 8.6, size: 28, opacity: 0.29 },
-  { left: 87.2, top: 56.5, size: 210, opacity: 0.29 },
-  { left: 88.2, top: 28.7, size: 70, opacity: 0.31 },
-  { left: 88.2, top: 96.4, size: 44, opacity: 0.31 },
-  { left: 88.3, top: 77.1, size: 44, opacity: 0.31 },
-  { left: 90.4, top: 36.6, size: 28, opacity: 0.34 },
-  { left: 91.3, top: 19.1, size: 44, opacity: 0.36 },
-  { left: 92.2, top: 82.8, size: 70, opacity: 0.37 },
-  { left: 92.8, top: 95.4, size: 70, opacity: 0.38 },
-  { left: 93.0, top: 1.1, size: 150, opacity: 0.38 },
-  { left: 93.4, top: 25.5, size: 44, opacity: 0.39 },
-  { left: 95.5, top: 88.6, size: 28, opacity: 0.42 },
-  { left: 96.0, top: 51.0, size: 28, opacity: 0.43 },
-  { left: 96.6, top: 71.8, size: 105, opacity: 0.44 },
-  { left: 96.8, top: 58.9, size: 28, opacity: 0.45 },
-  { left: 96.8, top: 38.1, size: 105, opacity: 0.45 },
-  { left: 98.4, top: 19.5, size: 70, opacity: 0.47 },
-  { left: 99.5, top: 83.1, size: 44, opacity: 0.49 },
-  { left: 100.0, top: 28.7, size: 28, opacity: 0.5 },
-  { left: 100.1, top: 52.5, size: 70, opacity: 0.5 },
-  { left: 100.2, top: 9.3, size: 44, opacity: 0.5 },
-  { left: 100.3, top: 62.3, size: 28, opacity: 0.5 },
-  { left: 100.5, top: 0.4, size: 44, opacity: 0.5 },
-  { left: 101.8, top: 99.6, size: 150, opacity: 0.5 },
+/** Centre x, centre y, width and opacity of each lens. They are packed closely and join their neighbours above and below. */
+const LENSES: readonly (readonly [number, number, number, number])[] = [
+  [12.8, 438.9, 25.6, 0.08], [14.3, 389.5, 21.2, 0.08], [14.5, 194.4, 25.4, 0.08], [17.8, 68.5, 35.6, 0.08], [18.1, 162.2, 30.6, 0.08],
+  [19.4, 558, 35.1, 0.08], [20.3, 610.4, 40, 0.08], [23.1, 8.8, 33.6, 0.08], [23.9, 356.9, 37.5, 0.08], [24.1, 235.6, 48.3, 0.08],
+  [30.1, 305.5, 57.1, 0.09], [35.3, 113.9, 52, 0.09], [40.1, 407.9, 40, 0.09], [51.4, 577.8, 40, 0.1], [54.6, 494.3, 97.7, 0.1],
+  [62.4, 267.3, 40, 0.11], [63.3, 617.4, 36.2, 0.11], [69.2, 432.9, 32.7, 0.11], [77.3, 42.2, 101.9, 0.12], [80.1, 558.5, 28.2, 0.12],
+  [86.9, 106.3, 32.9, 0.13], [93.9, 183.7, 134.3, 0.13], [103.1, 451.7, 36.1, 0.14], [103.7, 526.4, 22.3, 0.14], [122.5, 500.6, 33.6, 0.16],
+  [123.9, 84.2, 23, 0.16], [137.8, 56.6, 24.1, 0.17], [139.2, 348, 191.9, 0.17], [140.7, 26.7, 31.2, 0.17], [150.9, 463.2, 52, 0.18],
+  [156.7, 586.5, 140.8, 0.19], [165.1, 237.4, 46, 0.2], [178.3, 501.9, 36, 0.21], [184.8, 191.5, 40, 0.22], [186.5, 26.1, 30.1, 0.22],
+  [194.6, 450.3, 31.2, 0.23], [200.2, 106.2, 143.3, 0.23], [220.8, 430.4, 32.7, 0.25], [228.4, 14.8, 52, 0.26], [230.3, 293.1, 38.9, 0.26],
+  [235.9, 612.6, 34, 0.27], [236.2, 231.9, 90.9, 0.27], [242.8, 491.2, 93.6, 0.27], [247.4, 564.9, 53.9, 0.28], [252.2, 363.8, 38, 0.28],
+  [255.7, 39.7, 19.8, 0.29], [255.9, 407.8, 52, 0.29], [274.9, 168.3, 40, 0.31], [280.1, 60.8, 40, 0.31], [281.2, 91.2, 18.7, 0.32],
+  [287.1, 127.1, 43.2, 0.32], [287.8, 203.5, 29.9, 0.32], [291.4, 521.8, 27.2, 0.33], [295.1, 311.4, 96.8, 0.33], [299.4, 373.7, 35.5, 0.34],
+  [299.8, 633.3, 103.9, 0.34], [300.9, 250.6, 32.1, 0.34], [302.5, 557.7, 40, 0.34], [303.1, 464.5, 40, 0.34], [314.6, 156.8, 34.6, 0.35],
+  [316.2, 417.5, 52, 0.35], [339, 57.1, 32.3, 0.38], [339.1, 105.5, 68, 0.38], [345.6, 376.1, 40, 0.39], [365.6, 615.5, 32.6, 0.41],
+  [368.7, 216.3, 130.3, 0.42], [371.5, 64.4, 21.4, 0.42], [372.6, 22.1, 63.5, 0.42], [387.6, 135.4, 44.9, 0.44], [397.3, 323.3, 103.9, 0.45],
+  [398.8, 395.6, 51.5, 0.45], [402.6, 508.9, 197.2, 0.46], [409.2, 617.8, 40, 0.46], [437.5, 242.4, 26.1, 0.5], [446.6, 388.1, 38.4, 0.51],
+  [450.3, 192.2, 46.2, 0.51], [452.6, 282.6, 42, 0.52], [464.8, 608.2, 21.1, 0.53], [482.5, 431.1, 40.8, 0.55], [487.3, 72.5, 208, 0.55],
+  [490.5, 583.9, 40, 0.55], [499.8, 236.1, 92, 0.55], [519.5, 345.1, 145.5, 0.55],
 ]
 
-const GREYS = ['#2E2E2E', '#1F1F1F', '#282828', '#1B1B1B', '#232323', '#333333'] as const
+const TILE_WIDTH = 480
+const TILE_HEIGHT = 640
+/** Enough to cover a phone, where the section is tall and narrow. */
+const TILE_COPIES = [0, 1, 2, 3, 4] as const
 
-/** The layout is drawn for a 1,440-pixel window. Lenses shrink with narrower ones and never grow. */
-const styleOf = ({ left, top, size, opacity }: Lens): CSSProperties => ({
-  left: `${left}%`,
-  top: `${top}%`,
-  width: `min(${size}px, ${(size / 14.4).toFixed(2)}vw)`,
-  opacity,
-})
+/** Lenses wide enough to hold a second one inside. */
+const NESTING_WIDTH = 90
+const NESTED_SCALE = 0.66
 
-/** Faint greyscale lenses laid behind a black section. */
+/** The blades are drawn on a canvas in which one lens is 980 units wide, centred on 500, 500. */
+const LENS_UNITS = 980
+
+const GREYS = ['#303030', '#202020', '#292929', '#1C1C1C', '#242424', '#353535'] as const
+
+const place = (x: number, y: number, width: number) => `translate(${x} ${y}) scale(${(width / LENS_UNITS).toFixed(4)}) translate(-500 -500)`
+
+/** Faint greyscale lenses over the right-hand third of a black section, fading towards the left. */
 export function LensPattern() {
   return (
-    <div aria-hidden="true" className="lens-pattern">
-      {LENSES.map((lens) => (
-        <svg key={`${lens.left}-${lens.top}`} className="lens" viewBox="0 66 1000 868" style={styleOf(lens)}>
-          {BLADES.map((points, index) => <polygon key={points} points={points} fill={GREYS[index]} stroke="#000000" strokeWidth="12" />)}
-        </svg>
-      ))}
-    </div>
+    <svg aria-hidden="true" className="lens-pattern" viewBox={`0 0 ${TILE_WIDTH} ${TILE_HEIGHT * TILE_COPIES.length}`} preserveAspectRatio="xMaxYMin slice">
+      <defs>
+        <g id="lens-shape">
+          {BLADES.map((points, index) => <polygon key={points} points={points} fill={GREYS[index]} stroke="#000000" strokeWidth="14" />)}
+        </g>
+        <g id="lens-tile">
+          {LENSES.map(([x, y, width, opacity]) => (
+            <g key={`${x}-${y}`} opacity={opacity}>
+              <use href="#lens-shape" transform={place(x, y, width)} />
+              {width > NESTING_WIDTH && <use href="#lens-shape" transform={place(x, y, width * NESTED_SCALE)} />}
+            </g>
+          ))}
+        </g>
+      </defs>
+      {TILE_COPIES.map((copy) => <use key={copy} href="#lens-tile" y={copy * TILE_HEIGHT} />)}
+    </svg>
   )
 }
