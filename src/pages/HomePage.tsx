@@ -4,7 +4,6 @@ import groupWork from '../assets/digital-skills.webp'
 import { Aperture } from '../components/Aperture'
 import { CallToAction } from '../components/CallToAction'
 import { KeyFigures } from '../components/KeyFigures'
-import { Pattern } from '../components/Pattern'
 import { ProjectStatus } from '../components/ProjectStatus'
 import { CREATIVE_FORMS } from '../content/about'
 import { SDG_TARGET } from '../content/impact'
@@ -51,8 +50,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section dark patterned">
-        <Pattern tone="orange" />
+      <section className="section dark">
         <div className="wrap">
           <h2 className="heading heading-light">Projects that transform lives and communities</h2>
           <ul className="project-list">

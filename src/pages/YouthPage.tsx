@@ -1,7 +1,6 @@
 import groupWork from '../assets/digital-skills.webp'
 import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
-import { Pattern } from '../components/Pattern'
 import { usePageSetup } from '../lib/usePageSetup'
 
 const AUDIENCES = ['Youth entrepreneurs', 'Innovators', 'Women in agribusiness'] as const
@@ -24,8 +23,7 @@ export function YouthPage() {
         </div>
       </section>
 
-      <section className="section purple patterned">
-        <Pattern tone="white" />
+      <section className="section purple">
         <div className="wrap">
           <h2 className="heading heading-light">Who VOYA supports</h2>
           <ul className="audiences">{AUDIENCES.map((audience) => <li key={audience} className="audience">{audience}</li>)}</ul>

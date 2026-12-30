@@ -1,7 +1,6 @@
 import contentCreation from '../assets/content-creation.webp'
 import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
-import { Pattern } from '../components/Pattern'
 import { COMMITMENTS, CREATIVE_FORMS, FOCUS_AREAS, MISSION, PILLARS, VALUES, VISION } from '../content/about'
 import { usePageSetup } from '../lib/usePageSetup'
 
@@ -37,8 +36,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section dark patterned">
-        <Pattern tone="orange" />
+      <section className="section dark">
         <div className="wrap">
           <h2 className="heading heading-light">How we do it</h2>
           <div className="grid grid-3">

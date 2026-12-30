@@ -1,9 +1,7 @@
-/* Header and hover changes, and one slow drift behind the key figures. Nothing else moves. */
-@keyframes figures-drift { to { transform: translate(-132.3px, -461.4px); } }
+/* Header and hover changes only. Nothing moves by itself. */
 @media (prefers-reduced-motion: no-preference) {
   .header-bar, .site-header-row, .brand-logo, .nav-link { transition: background-color 220ms, border-color 220ms, color 220ms, padding 220ms, width 220ms; }
   .button, .nav-action, .project-row, .goal-link { transition: background-color 150ms, color 150ms; }
-  .figures-drift { animation: figures-drift 80s linear infinite; }
 }
 @media (max-width: 1120px) {
   .site-header .header-bar, .site-header .nav-link { transition: none; }

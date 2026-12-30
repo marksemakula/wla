@@ -40,7 +40,7 @@ sends the addresses of the previous womenlensafrica.org site to their new pages.
 
 ## Design rules
 
-- Square corners on every box, flat colours only, no gradients
+- Square corners on every box, flat colours only, no gradients or background patterns
 - Ubuntu throughout, stored in `src/fonts`
 - Photographs of people are shown in black and white by the stylesheet; the files keep their colour
 - Brand colours come from the lens ring in the logo

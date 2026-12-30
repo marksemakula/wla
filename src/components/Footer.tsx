@@ -3,16 +3,12 @@ import inzoziLogo from '../assets/inzozi-logo-white.png'
 import { ADDRESS, EMAIL, PHONE, SOCIAL_LINKS } from '../content/contact'
 import { CONTACT_PATH, DEVELOPER, NAV_ITEMS, ORGANISATION } from '../content/site'
 import { Logo } from './Logo'
-import { Pattern } from './Pattern'
-import { RingStrip } from './RingStrip'
 
 const QUICK_LINKS = [{ label: 'Home', path: '/' }, ...NAV_ITEMS, { label: 'Contact', path: CONTACT_PATH }]
 
 export function Footer() {
   return (
-    <footer className="site-footer patterned">
-      <Pattern tone="white" />
-      <RingStrip />
+    <footer className="site-footer">
       <div className="wrap footer-columns">
         <div>
           <Logo tone="white" />

@@ -28,9 +28,9 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="section dark patterned">
+      <section className="section tint">
         <div className="wrap">
-          <h2 className="heading heading-light">Visit our office</h2>
+          <h2 className="heading">Visit our office</h2>
           <p className="lede">Our office is open for partnerships, collaborations and community engagement.</p>
           <div className="visit">
             <div><h3 className="visit-title">Address</h3>{ADDRESS.map((line) => <p key={line} className="plain">{line}</p>)}</div>
