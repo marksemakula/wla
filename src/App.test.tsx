@@ -24,11 +24,11 @@ describe('footer', () => {
 
 describe('site pages', () => {
   test.each([
-    ['/', '2,500+', 'Economic Empowerment', 'Target 5.5'],
+    ['/', 'Economic Empowerment', 'Target 5.5'],
     ['/about', 'natural resource governance', 'climate-resilient', 'Going the extra mile'],
     ['/projects', 'Microfinance and business development support', 'Completed', 'Community development'],
     ['/voice-of-youth-africa', 'Women in agribusiness', 'marginalised communities'],
-    ['/impact', 'Stories produced and published', 'full and effective participation'],
+    ['/impact', '2,500+', 'Stories produced and published', 'full and effective participation'],
     ['/team', 'Lukwago Joshua Morris', 'Uganda Christian University', 'internships@womenlensafrica.org'],
     ['/news', 'NDA donates mama kits to Alur Kingdom', '25 November 2025'],
     ['/news/nda-donates-mama-kits-to-alur-kingdom', 'Edna Piyic', '438 maternal deaths', 'Emmanuel Omirambe'],

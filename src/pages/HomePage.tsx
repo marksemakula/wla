@@ -3,7 +3,6 @@ import fieldwork from '../assets/fieldwork.webp'
 import groupWork from '../assets/digital-skills.webp'
 import { Aperture } from '../components/Aperture'
 import { CallToAction } from '../components/CallToAction'
-import { KeyFigures } from '../components/KeyFigures'
 import { ProjectStatus } from '../components/ProjectStatus'
 import { CREATIVE_FORMS } from '../content/about'
 import { SDG_TARGET } from '../content/impact'
@@ -34,9 +33,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <KeyFigures />
-
-      <section className="section white">
+      <section className="section mist">
         <div className="wrap split">
           <div className="split-half">
             <h2 className="heading">Communities are the architects of their own future.</h2>

@@ -11,6 +11,7 @@ export interface TextBlock {
 export const ORGANISATION = 'Women Lens Africa'
 
 export const NAV_ITEMS: readonly NavItem[] = [
+  { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Projects', path: '/projects' },
   { label: 'Voice of Youth', path: '/voice-of-youth-africa' },

@@ -30,7 +30,7 @@ export function Header() {
           </button>
           <nav id="main-menu" aria-label="Main" className={isMenuOpen ? 'site-nav is-open' : 'site-nav'}>
             {NAV_ITEMS.map((item) => (
-              <NavLink key={item.path} to={item.path} className="nav-link">{item.label}</NavLink>
+              <NavLink key={item.path} to={item.path} end={item.path === '/'} className="nav-link">{item.label}</NavLink>
             ))}
             <Link to={CONTACT_PATH} className="nav-action">Get involved</Link>
           </nav>

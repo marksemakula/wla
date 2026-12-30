@@ -4,7 +4,7 @@ import { ADDRESS, EMAIL, PHONE, SOCIAL_LINKS } from '../content/contact'
 import { CONTACT_PATH, DEVELOPER, NAV_ITEMS, ORGANISATION } from '../content/site'
 import { Logo } from './Logo'
 
-const QUICK_LINKS = [{ label: 'Home', path: '/' }, ...NAV_ITEMS, { label: 'Contact', path: CONTACT_PATH }]
+const QUICK_LINKS = [...NAV_ITEMS, { label: 'Contact', path: CONTACT_PATH }]
 
 export function Footer() {
   return (
