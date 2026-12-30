@@ -12,7 +12,8 @@ const readSource = () =>
 
 const findRounded = (css) => [...css.matchAll(/border(?:-[a-z]+)*-radius:\s*([^;}]+)/g)].filter(([, value]) => value.trim() !== '0')
 const findGradients = (code) => code.match(/(linear|radial|conic)-?gradient\s*[(>]/gi) ?? []
-const findPatterns = (code) => code.match(/<pattern\b/g) ?? []
+// The lens pattern behind the home page projects is the only one allowed.
+const findPatterns = (code) => (code.match(/<pattern\b/g) ?? []).slice(1)
 const findRetired = (code) => code.match(/womenlens\.africa|YOUR_BUTTON_ID|password\s*===|linkedin\.com\/company\/\d+\/admin|hhttps/g) ?? []
 
 function assertClean(name, find, fixture, code) {
@@ -36,7 +37,7 @@ const checks = {
   style: () => {
     const code = readSource()
     assertClean('Rounded corners', findRounded, 'a { border-radius: 4px }', code)
-    assertClean('Background patterns', findPatterns, '<pattern id="x">', code)
+    assertClean('Background patterns', findPatterns, '<pattern id="x"><pattern id="y">', code)
     assertClean('Gradients', findGradients, 'a { background: linear-gradient(red, blue) }', code)
   },
   retired: () => assertClean('Retired content', findRetired, 'mailto:info@womenlens.africa', readSource() + readFileSync('index.html', 'utf8')),

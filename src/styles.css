@@ -36,6 +36,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .mist { background: var(--mist); }
 .tint { background: var(--lilac); }
 .dark { background: var(--black); color: #FFFFFF; }
+.has-lenses { position: relative; overflow: hidden; }
+.has-lenses > .wrap { position: relative; }
+.lens-pattern { position: absolute; left: 0; top: 0; opacity: 0.65; }
 .purple { background: var(--purple-deep); color: #FFFFFF; }
 
 /* The header has no height of its own, so the hero begins beneath it and both read as one surface. */
@@ -107,7 +110,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .form-name:first-child { padding-top: 0; }
 
 .project-list { list-style: none; margin: 48px 0 0; padding: 0; border-top: 2px solid #FFFFFF; }
-.project-row { display: grid; grid-template-columns: 1fr 1.25fr auto; align-items: center; gap: 8px 40px; padding: 28px 20px; border-bottom: 1px solid #6A6A6A; background: var(--black); color: #FFFFFF; text-decoration: none; }
+.project-row { display: grid; grid-template-columns: 1fr 1.25fr auto; align-items: center; gap: 8px 40px; padding: 28px 20px; border-bottom: 1px solid #6A6A6A; color: #FFFFFF; text-decoration: none; }
 .project-row:hover { background: var(--orange); color: var(--black); }
 .project-name { font-weight: 700; font-size: 26px; line-height: 1.25; }
 .status { box-sizing: border-box; display: inline-block; justify-self: start; min-width: 112px; padding: 5px 14px; font-size: 15px; font-weight: 500; text-align: center; background: #DCDCDC; color: var(--black); }

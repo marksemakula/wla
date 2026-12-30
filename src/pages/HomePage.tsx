@@ -3,6 +3,7 @@ import fieldwork from '../assets/fieldwork.webp'
 import groupWork from '../assets/digital-skills.webp'
 import { Aperture } from '../components/Aperture'
 import { CallToAction } from '../components/CallToAction'
+import { LensPattern } from '../components/LensPattern'
 import { ProjectStatus } from '../components/ProjectStatus'
 import { CREATIVE_FORMS } from '../content/about'
 import { SDG_TARGET } from '../content/impact'
@@ -47,7 +48,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section dark">
+      <section className="section dark has-lenses">
+        <LensPattern />
         <div className="wrap">
           <h2 className="heading heading-light">Projects that transform lives and communities</h2>
           <ul className="project-list">

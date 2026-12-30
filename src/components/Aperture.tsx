@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { BLADES } from './blades'
 import { RING_COLOURS } from '../content/site'
 
 interface AperturePhoto {
@@ -16,16 +17,6 @@ interface ApertureProps {
 }
 
 const OPENING = '860,500 680,812 320,812 140,500 320,188 680,188'
-
-/** Lens blades, clockwise from the top, in the order of the ring in the logo. */
-const BLADES = [
-  '320,188 680,188 810,188 745,76 385,76',
-  '680,188 860,500 925,613 990,500 810,188',
-  '860,500 680,812 615,924 745,924 925,613',
-  '680,812 320,812 190,812 255,924 615,924',
-  '320,812 140,500 75,387 10,500 190,812',
-  '140,500 320,188 385,76 255,76 75,387',
-] as const
 
 /** The lens ring from the logo, redrawn with straight blades. It can hold a black-and-white photograph. */
 export function Aperture({ className, photo }: ApertureProps) {
