@@ -4,6 +4,8 @@ import digitalSkills from '../assets/digital-skills.webp'
 import digitalSkillsSmall from '../assets/digital-skills-small.webp'
 import economicEmpowerment from '../assets/economic-empowerment.webp'
 import economicEmpowermentSmall from '../assets/economic-empowerment-small.webp'
+import ourStory from '../assets/our-story.webp'
+import ourStorySmall from '../assets/our-story-small.webp'
 import womenInLeadership from '../assets/women-in-leadership.webp'
 import womenInLeadershipSmall from '../assets/women-in-leadership-small.webp'
 import fieldwork from '../assets/fieldwork.webp'
@@ -23,4 +25,5 @@ export const CONTENT_CREATION: Photo = { large: contentCreation, small: contentC
 export const DIGITAL_SKILLS: Photo = { large: digitalSkills, small: digitalSkillsSmall, largeWidth: 2200 }
 export const ECONOMIC_EMPOWERMENT: Photo = { large: economicEmpowerment, small: economicEmpowermentSmall, largeWidth: 2200 }
 export const WOMEN_IN_LEADERSHIP: Photo = { large: womenInLeadership, small: womenInLeadershipSmall, largeWidth: 2200 }
+export const OUR_STORY: Photo = { large: ourStory, small: ourStorySmall, largeWidth: 2200 }
 export const FIELDWORK: Photo = { large: fieldwork, small: fieldworkSmall, largeWidth: 2048 }

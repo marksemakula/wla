@@ -2,7 +2,7 @@ import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
 import { Picture } from '../components/Picture'
 import { APPROACH, COMMITMENTS, CREATIVE_FORMS, MISSION, PILLARS, VALUES, VISION } from '../content/about'
-import { CONTENT_CREATION } from '../content/photos'
+import { OUR_STORY } from '../content/photos'
 import { usePageSetup } from '../lib/usePageSetup'
 
 export function AboutPage() {
@@ -15,12 +15,12 @@ export function AboutPage() {
       <section className="section white">
         <div className="wrap split">
           <div className="split-half">
-            <h2 className="heading">Transforming governance through media and technology</h2>
+            <h2 className="heading">Transforming Governance and Amplifying Women’s Voices Through Media and Technology</h2>
             <p className="lede">Women Lens Africa (WLA) is a women-led social impact organisation working across Uganda to amplify the voices, leadership and agency of women and young people.</p>
             <p className="lede">Sustainable development is most effective when communities are active architects of their own future, rather than passive beneficiaries. Women and youth possess lived experience, indigenous knowledge and innovative solutions that deserve to shape the policies, programmes and investments affecting their lives.</p>
             <p className="lede">The organisation creates inclusive platforms where they participate meaningfully in public dialogue, influence policy processes and contribute to sustainable socio-economic transformation.</p>
           </div>
-          <div className="split-half cut-photo"><Picture photo={CONTENT_CREATION} alt="Two women reviewing content on a mobile phone" /></div>
+          <div className="split-half cut-photo"><Picture photo={OUR_STORY} alt="Handwoven African baskets in bright colours and patterns" /></div>
         </div>
       </section>
 
