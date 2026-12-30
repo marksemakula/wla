@@ -6,6 +6,7 @@
   --purple-deep: #4B2A78;
   --lilac: #F2EDF9;
   --green: #036939;
+  --red: #EC2127;
   --yellow: #FFDC10;
   --charcoal: #1C1C1C;
   --slate: #36454F;
@@ -55,8 +56,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .is-solid .site-header-row { padding-top: 12px; padding-bottom: 12px; }
 
 .button { display: inline-block; font-family: var(--font); font-size: 17px; font-weight: 500; line-height: 1.4; padding: 16px 28px; border: 2px solid transparent; border-radius: 0; text-decoration: none; cursor: pointer; }
-.button-orange { background: var(--orange); border-color: var(--orange); color: var(--black); }
-.button-orange:hover { background: var(--black); border-color: var(--black); color: #FFFFFF; }
+.button-green { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.button-green:hover { background: var(--black); border-color: var(--black); color: #FFFFFF; }
 .button-outline { border-color: var(--black); color: var(--black); }
 .button-outline:hover { background: var(--black); color: #FFFFFF; }
 .button-white { background: #FFFFFF; color: var(--black); }
@@ -75,7 +76,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .hero-text { position: relative; display: flex; align-items: center; min-height: 800px; padding-top: 120px; padding-bottom: 64px; pointer-events: none; }
 .hero-copy { width: 47%; pointer-events: auto; }
 .hero-title { margin: 0; font-weight: 700; font-size: clamp(34px, 4vw, 58px); line-height: 1.16; letter-spacing: -0.02em; }
-.highlight { display: inline-block; margin-top: 0.1em; background: var(--orange); color: var(--black); padding: 0 0.16em 0.06em; }
+.highlight { display: inline-block; margin-top: 0.1em; background: var(--red); color: #FFFFFF; padding: 0 0.16em 0.06em; }
 .hero-intro { margin: 30px 0 0; max-width: 31em; font-size: 18px; }
 
 .page-hero { position: relative; overflow: hidden; background: var(--mist); }

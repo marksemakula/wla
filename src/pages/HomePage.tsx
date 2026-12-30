@@ -26,7 +26,7 @@ export function HomePage() {
             <h1 className="hero-title">Amplifying women’s and youth voices for <span className="highlight">sustainable</span> <span className="highlight">development.</span></h1>
             <p className="hero-intro">Women Lens Africa uses storytelling, arts and culture to equip women and young people with the skills and platforms to build resilient communities and lead sustainable change.</p>
             <div className="actions">
-              <Link to="/projects" className="button button-orange">View our projects</Link>
+              <Link to="/projects" className="button button-green">View our projects</Link>
               <Link to={CONTACT_PATH} className="button button-outline">Get involved</Link>
             </div>
           </div>
