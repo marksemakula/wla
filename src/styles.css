@@ -135,15 +135,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .statement-title { margin: 0 0 18px; font-weight: 700; font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; }
 .statement-text { margin: 0; font-size: 20px; line-height: 1.55; }
 
-.areas, .audiences { list-style: none; display: grid; margin: 44px 0 0; padding: 0; gap: 16px; }
-.areas { grid-template-columns: repeat(4, 1fr); }
-.area { display: flex; align-items: flex-end; min-height: 150px; padding: 24px; font-weight: 700; font-size: 24px; line-height: 1.25; background: var(--lilac); border-top: 8px solid var(--green); }
-.area:nth-child(2) { border-top-color: var(--orange); }
-.area:nth-child(3) { border-top-color: var(--yellow); }
-.area:nth-child(4) { border-top-color: var(--purple); }
+.audiences { list-style: none; display: grid; margin: 44px 0 0; padding: 0; gap: 16px; }
 .audiences { grid-template-columns: repeat(3, 1fr); }
 .audience { padding: 32px 28px; background: #FFFFFF; color: var(--black); font-weight: 700; font-size: 26px; line-height: 1.25; }
 
+.approach { margin: 26px 0 0; max-width: 40em; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; }
 .grid { display: grid; gap: 16px; margin-top: 48px; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .card { padding: 34px 32px 38px; }
@@ -235,7 +231,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .nav-link { padding: 12px 0; }
   .nav-action { margin-top: 8px; text-align: center; }
   .footer-columns { grid-template-columns: 1fr 1fr; }
-  .areas { grid-template-columns: 1fr 1fr; }
   .hero-aperture { width: 700px; top: 150px; }
   .hero-text { min-height: 720px; }
   .page-aperture { width: 420px; left: auto; right: -130px; }
@@ -275,8 +270,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .statement, .statement:first-child { padding: 52px 20px 56px; }
   .footer-columns { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
   .members { grid-template-columns: 1fr; gap: 44px; }
-  .areas, .visit { grid-template-columns: 1fr; }
-  .area { min-height: 72px; }
+  .visit { grid-template-columns: 1fr; }
   .video-cover { padding: 20px; }
   .video-play { width: 52px; height: 52px; }
 }

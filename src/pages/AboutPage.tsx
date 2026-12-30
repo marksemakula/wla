@@ -1,7 +1,7 @@
 import contentCreation from '../assets/content-creation.webp'
 import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
-import { COMMITMENTS, CREATIVE_FORMS, FOCUS_AREAS, MISSION, PILLARS, VALUES, VISION } from '../content/about'
+import { APPROACH, COMMITMENTS, CREATIVE_FORMS, MISSION, PILLARS, VALUES, VISION } from '../content/about'
 import { usePageSetup } from '../lib/usePageSetup'
 
 export function AboutPage() {
@@ -28,17 +28,10 @@ export function AboutPage() {
         <div className="statement statement-purple"><h2 className="statement-title">Our vision</h2><p className="statement-text">{VISION}</p></div>
       </section>
 
-      <section id="areas" className="section white">
-        <div className="wrap">
-          <h2 className="heading">Where this work applies</h2>
-          <p className="lede">The mission directs women’s and youth participation towards four areas of development.</p>
-          <ul className="areas">{FOCUS_AREAS.map((area) => <li key={area} className="area">{area}</li>)}</ul>
-        </div>
-      </section>
-
       <section className="section dark">
         <div className="wrap">
-          <h2 className="heading heading-light">How we do it</h2>
+          <h2 className="heading heading-light">Our approach</h2>
+          <p className="approach">{APPROACH}</p>
           <div className="grid grid-3">
             {PILLARS.map(({ title, body }) => (
               <div key={title} className="card card-white"><h3 className="card-title">{title}</h3><p className="plain">{body}</p></div>

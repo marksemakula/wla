@@ -1,13 +1,13 @@
 import type { TextBlock } from './site'
 
-export const MISSION = 'To strengthen the participation and leadership of women and youth through arts, culture, storytelling, advocacy and community engagement, enabling them to shape development decisions and improve livelihoods across agriculture, climate action, energy and natural resource governance.'
+/** Mission, vision and approach: wording supplied by the Executive Director, December 2026. */
+export const MISSION = 'To empower girls and women with information, skills and platforms to express themselves, influence decisions and claim their rights.'
 
-export const VISION = 'An Africa where women and young people use their voices, creativity and leadership to influence policies, strengthen communities and drive inclusive, climate-resilient and economically sustainable development.'
+export const VISION = 'An Africa where every girl and woman is informed, heard and able to participate freely and safely in public life.'
+
+export const APPROACH = 'We combine evidence, skills and collective action. Research informs our advocacy and programmes. Training and dedicated digital media platforms help women speak for themselves. Partnerships and sub-grants extend that work into communities.'
 
 export const CREATIVE_FORMS = ['Theatre', 'Music', 'Dance', 'Spoken word', 'Photography', 'Film', 'Digital storytelling'] as const
-
-/** Named in the mission statement. */
-export const FOCUS_AREAS = ['Agriculture', 'Climate action', 'Energy', 'Natural resource governance'] as const
 
 export const PILLARS: readonly TextBlock[] = [
   { title: 'Human-centred design', body: 'Human-centred programming supports the equitable representation of underserved women in crucial conversations on leadership, economic empowerment and public service delivery.' },

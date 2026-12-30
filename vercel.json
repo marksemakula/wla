@@ -3,7 +3,7 @@
   "redirects": [
     { "source": "/about-wlensa", "destination": "/about", "permanent": true },
     { "source": "/about-youth-voices", "destination": "/voice-of-youth-africa", "permanent": true },
-    { "source": "/thematic-areas", "destination": "/about#areas", "permanent": true },
+    { "source": "/thematic-areas", "destination": "/about", "permanent": true },
     { "source": "/audios-and-videos", "destination": "/media", "permanent": true },
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/projects/:slug", "destination": "/projects#:slug", "permanent": true },
