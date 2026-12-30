@@ -37,7 +37,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .dark { background: var(--black); color: #FFFFFF; }
 .has-lenses { position: relative; overflow: hidden; }
 .has-lenses > .wrap { position: relative; }
-.lens-pattern { position: absolute; right: 0; top: 0; width: 33.34%; height: 100%; }
+.lens-pattern { position: absolute; right: 0; bottom: 0; width: min(33.34%, 560px); height: auto; }
 .purple { background: var(--purple-deep); color: #FFFFFF; }
 
 /* The header has no height of its own, so the hero begins beneath it and both read as one surface. */
@@ -266,6 +266,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .page-aperture { width: 300px; right: -40px; top: auto; bottom: -150px; }
 }
 @media (max-width: 640px) {
+  .lens-pattern { width: 60%; }
   .member { grid-template-columns: 118px 1fr; }
   .member-copy { padding: 18px; }
   .member-name { font-size: 19px; }
