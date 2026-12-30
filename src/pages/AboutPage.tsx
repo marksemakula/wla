@@ -49,15 +49,18 @@ export function AboutPage() {
       </section>
 
       <section className="section white">
+        <div className="wrap">
+          <h2 className="heading">Our values</h2>
+          <div className="grid grid-3 values">
+            {VALUES.map(({ title, body }) => <div key={title} className="topped"><h3 className="card-title">{title}</h3><p className="plain">{body}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tint">
         <div className="wrap split">
-          <div className="split-half">
-            <h2 className="heading">What we commit to</h2>
-            <ul className="ruled-list">{COMMITMENTS.map((item) => <li key={item} className="ruled">{item}</li>)}</ul>
-          </div>
-          <div className="split-half">
-            <h2 className="heading">Our values</h2>
-            <ul className="values">{VALUES.map((value) => <li key={value} className="value">{value}</li>)}</ul>
-          </div>
+          <div className="split-half"><h2 className="heading">What we commit to</h2></div>
+          <ul className="ruled-list split-half">{COMMITMENTS.map((item) => <li key={item} className="ruled">{item}</li>)}</ul>
         </div>
       </section>
 

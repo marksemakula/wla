@@ -22,4 +22,12 @@ export const COMMITMENTS = [
   'Inclusive leadership and participation',
 ] as const
 
-export const VALUES = ['Innovation', 'Dignity', 'Inclusion', 'Positive vibes', 'Creativity', 'Going the extra mile', 'Collaboration', 'Flexibility', 'Diversity'] as const
+/** Wording supplied by the Executive Director, December 2026. */
+export const VALUES: readonly TextBlock[] = [
+  { title: 'Inclusion', body: 'No woman is left out because of where she lives, her age, ability or status.' },
+  { title: 'Truth', body: 'We stand for accurate, reliable information.' },
+  { title: 'Dignity and Safety', body: 'Every girl and woman deserves to participate without abuse.' },
+  { title: 'Voice and Agency', body: 'Women define their own experiences and priorities.' },
+  { title: 'Accountability', body: 'We answer to the communities we serve and expect the same of leaders.' },
+  { title: 'Collaboration', body: 'We are stronger working in coalition.' },
+]

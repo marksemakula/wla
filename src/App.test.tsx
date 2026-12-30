@@ -25,7 +25,7 @@ describe('footer', () => {
 describe('site pages', () => {
   test.each([
     ['/', 'Economic Empowerment', 'Target 5.5'],
-    ['/about', 'natural resource governance', 'climate-resilient', 'Going the extra mile'],
+    ['/about', 'natural resource governance', 'climate-resilient', 'Voice and Agency', 'expect the same of leaders'],
     ['/projects', 'Microfinance and business development support', 'Completed', 'Community development'],
     ['/voice-of-youth-africa', 'Women in agribusiness', 'marginalised communities'],
     ['/impact', '2,500+', 'Stories produced and published', 'full and effective participation'],
