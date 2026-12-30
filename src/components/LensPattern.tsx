@@ -1,7 +1,26 @@
 import { BLADES } from './blades'
 
-/** Centre x, centre y, width and opacity of each lens. They are packed closely and join their neighbours above and below. */
-const LENSES: readonly (readonly [number, number, number, number])[] = [
+/** Centre x, centre y, width and opacity. */
+type Lens = readonly [number, number, number, number]
+
+/** Scattered behind the main layer, so they are seen only in part. */
+const BACK: readonly Lens[] = [
+  [493, 571, 171, 0.4], [321, 271, 70, 0.26], [125, 123, 124, 0.11], [161, 291, 113, 0.14], [77, 454, 63, 0.09],
+  [293, 470, 111, 0.24], [363, 397, 131, 0.29], [93, 303, 98, 0.09], [430, 125, 99, 0.35], [88, 25, 74, 0.09],
+  [224, 185, 100, 0.18], [99, 502, 91, 0.1], [479, 379, 125, 0.39], [162, 624, 173, 0.14], [236, 15, 67, 0.19],
+  [380, 623, 157, 0.31], [409, 222, 179, 0.33], [261, 126, 69, 0.21], [130, 404, 159, 0.12], [312, 535, 100, 0.25],
+  [492, 50, 90, 0.4], [365, 111, 84, 0.3], [496, 218, 96, 0.4], [313, 164, 117, 0.25], [260, 77, 73, 0.21],
+  [438, 58, 78, 0.36], [88, 586, 95, 0.09], [411, 532, 106, 0.34], [226, 463, 65, 0.18], [85, 202, 109, 0.09],
+]
+
+/** Scattered in front of the main layer. */
+const FRONT: readonly Lens[] = [
+  [432, 377, 79, 0.55], [159, 202, 78, 0.21], [258, 111, 96, 0.33], [339, 274, 87, 0.43], [477, 628, 92, 0.61],
+  [47, 250, 52, 0.11], [79, 376, 91, 0.13], [202, 626, 62, 0.26], [311, 635, 68, 0.39],
+]
+
+/** Packed closely, joining their neighbours above and below. */
+const MIDDLE: readonly Lens[] = [
   [12.8, 438.9, 25.6, 0.08], [14.3, 389.5, 21.2, 0.08], [14.5, 194.4, 25.4, 0.08], [17.8, 68.5, 35.6, 0.08], [18.1, 162.2, 30.6, 0.08],
   [19.4, 558, 35.1, 0.08], [20.3, 610.4, 40, 0.08], [23.1, 8.8, 33.6, 0.08], [23.9, 356.9, 37.5, 0.08], [24.1, 235.6, 48.3, 0.08],
   [30.1, 305.5, 57.1, 0.09], [35.3, 113.9, 52, 0.09], [40.1, 407.9, 40, 0.09], [51.4, 577.8, 40, 0.1], [54.6, 494.3, 97.7, 0.1],
@@ -23,8 +42,15 @@ const LENSES: readonly (readonly [number, number, number, number])[] = [
 
 const TILE_WIDTH = 480
 const TILE_HEIGHT = 640
-/** Enough to cover a phone, where the section is tall and narrow. */
-const TILE_COPIES = [0, 1, 2, 3, 4] as const
+/** Enough to cover a phone, where the section is tall and narrow. The first copy completes the top edge. */
+const TILE_COPIES = [-1, 0, 1, 2, 3, 4] as const
+const VIEW_HEIGHT = TILE_HEIGHT * 5
+
+const LAYERS = [
+  { id: 'lens-back', lenses: BACK },
+  { id: 'lens-middle', lenses: MIDDLE },
+  { id: 'lens-front', lenses: FRONT },
+] as const
 
 /** Lenses wide enough to hold a second one inside. */
 const NESTING_WIDTH = 90
@@ -37,24 +63,34 @@ const GREYS = ['#303030', '#202020', '#292929', '#1C1C1C', '#242424', '#353535']
 
 const place = (x: number, y: number, width: number) => `translate(${x} ${y}) scale(${(width / LENS_UNITS).toFixed(4)}) translate(-500 -500)`
 
+/** The black copy beneath hides whatever lies behind the blades and leaves a thin gap around them. */
+function LayeredLens({ lens: [x, y, width, opacity] }: { readonly lens: Lens }) {
+  const sizes = width > NESTING_WIDTH ? [width, width * NESTED_SCALE] : [width]
+
+  return sizes.map((size) => (
+    <g key={size} transform={place(x, y, size)}>
+      <use href="#lens-mask" />
+      <use href="#lens-shape" opacity={opacity} />
+    </g>
+  ))
+}
+
 /** Faint greyscale lenses over the right-hand third of a black section, fading towards the left. */
 export function LensPattern() {
   return (
-    <svg aria-hidden="true" className="lens-pattern" viewBox={`0 0 ${TILE_WIDTH} ${TILE_HEIGHT * TILE_COPIES.length}`} preserveAspectRatio="xMaxYMin slice">
+    <svg aria-hidden="true" className="lens-pattern" viewBox={`0 0 ${TILE_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="xMaxYMin slice">
       <defs>
+        <g id="lens-mask" fill="#000000" stroke="#000000" strokeWidth="50">
+          {BLADES.map((points) => <polygon key={points} points={points} />)}
+        </g>
         <g id="lens-shape">
           {BLADES.map((points, index) => <polygon key={points} points={points} fill={GREYS[index]} stroke="#000000" strokeWidth="14" />)}
         </g>
-        <g id="lens-tile">
-          {LENSES.map(([x, y, width, opacity]) => (
-            <g key={`${x}-${y}`} opacity={opacity}>
-              <use href="#lens-shape" transform={place(x, y, width)} />
-              {width > NESTING_WIDTH && <use href="#lens-shape" transform={place(x, y, width * NESTED_SCALE)} />}
-            </g>
-          ))}
-        </g>
+        {LAYERS.map(({ id, lenses }) => (
+          <g key={id} id={id}>{lenses.map((lens) => <LayeredLens key={lens.join()} lens={lens} />)}</g>
+        ))}
       </defs>
-      {TILE_COPIES.map((copy) => <use key={copy} href="#lens-tile" y={copy * TILE_HEIGHT} />)}
+      {LAYERS.map(({ id }) => TILE_COPIES.map((copy) => <use key={`${id}${copy}`} href={`#${id}`} y={copy * TILE_HEIGHT} />))}
     </svg>
   )
 }
