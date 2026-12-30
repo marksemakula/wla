@@ -170,15 +170,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .record-row { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .record-value { margin: 0; font-weight: 500; }
 
-.members { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 56px 24px; margin-top: 52px; }
-.member-photo { display: flex; align-items: center; justify-content: center; height: 420px; overflow: hidden; background: var(--mist); }
-.member-lens { width: 58%; height: auto; }
-.member-name { margin: 20px 0 0; font-weight: 700; font-size: 23px; line-height: 1.3; }
-.member-role { margin: 2px 0 0; color: #333333; }
-.member-profile { margin-top: 12px; border-top: 1px solid var(--line); }
-.member-summary { padding: 14px 0; font-weight: 500; color: var(--purple); cursor: pointer; }
-.member-summary:hover { color: var(--black); }
-.member-text { margin: 0 0 14px; font-size: 16px; }
+
+.members { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+.member { display: grid; grid-template-columns: 190px 1fr; min-height: 236px; background: #FFFFFF; box-shadow: 0 6px 26px rgb(0 0 0 / 0.13); }
+.member-photo { position: relative; display: flex; align-items: center; justify-content: center; background: var(--mist); }
+.member-photo .photo { position: absolute; left: 0; top: 0; }
+.member-lens { width: 62%; height: auto; }
+.member-copy { align-self: center; padding: 24px 28px; }
+.member-name { margin: 0; font-weight: 700; font-size: 21px; line-height: 1.3; }
+.member-role { margin: 4px 0 0; font-weight: 700; font-size: 14px; line-height: 1.45; letter-spacing: 0.05em; text-transform: uppercase; color: #C2141A; }
+.member-summary { margin: 12px 0 8px; font-size: 16px; line-height: 1.55; }
+
+.profile { display: grid; grid-template-columns: 340px 1fr; align-items: start; gap: 40px 64px; }
+.profile-photo { display: block; width: 100%; height: auto; box-shadow: 0 6px 26px rgb(0 0 0 / 0.13); }
 
 .article-text { margin: 0 0 22px; max-width: 38em; font-size: 18px; line-height: 1.7; }
 .article-photos { display: grid; align-content: start; gap: 16px; }
@@ -241,7 +245,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .page-hero-text { padding-right: 280px; }
   .visit { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 960px) {
+  .members { grid-template-columns: 1fr; }
+}
 @media (max-width: 860px) {
+  .profile { grid-template-columns: 260px 1fr; gap: 32px; }
   .hero-text { min-height: 0; padding-top: 136px; padding-bottom: 44px; }
   .hero-copy { width: 100%; max-width: 620px; }
   .hero { display: flex; flex-direction: column-reverse; }
@@ -254,12 +262,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .statement, .statement:first-child { padding: 60px 32px 64px; }
   .project-photo { min-height: 0; aspect-ratio: 3 / 2; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
   .project-copy { padding: 24px 28px 36px; }
-  .members { grid-template-columns: 1fr 1fr; }
   .audiences { grid-template-columns: 1fr; }
   .page-hero-text { padding-top: 150px; padding-right: 32px; padding-bottom: 176px; }
   .page-aperture { width: 300px; right: -40px; top: auto; bottom: -150px; }
 }
 @media (max-width: 640px) {
+  .member { grid-template-columns: 118px 1fr; }
+  .member-copy { padding: 18px; }
+  .member-name { font-size: 19px; }
+  .profile { grid-template-columns: 1fr; }
+  .profile-photo { max-width: 340px; }
   .wrap { padding-left: 20px; padding-right: 20px; }
   .section { padding-top: 68px; padding-bottom: 68px; }
   .split { gap: 44px; }
@@ -273,7 +285,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .feature-copy { padding: 32px 20px 56px; }
   .statement, .statement:first-child { padding: 52px 20px 56px; }
   .footer-columns { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
-  .members { grid-template-columns: 1fr; gap: 44px; }
   .visit { grid-template-columns: 1fr; }
   .video-cover { padding: 20px; }
   .video-play { width: 52px; height: 52px; }

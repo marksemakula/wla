@@ -9,6 +9,7 @@ import { ImpactPage } from './pages/ImpactPage'
 import { MediaPage } from './pages/MediaPage'
 import { NewsPage } from './pages/NewsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { ProfilePage } from './pages/ProfilePage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { TeamPage } from './pages/TeamPage'
 import { YouthPage } from './pages/YouthPage'
@@ -26,6 +27,7 @@ export function App() {
           <Route path="/voice-of-youth-africa" element={<YouthPage />} />
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/team" element={<TeamPage />} />
+          <Route path="/team/:slug" element={<ProfilePage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/news/:slug" element={<ArticlePage />} />
           <Route path="/media" element={<MediaPage />} />

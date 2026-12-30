@@ -7,9 +7,9 @@
     { "source": "/audios-and-videos", "destination": "/media", "permanent": true },
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/projects/:slug", "destination": "/projects#:slug", "permanent": true },
-    { "source": "/team/ruth-nagudi-2805", "destination": "/team#ruth-nagudi", "permanent": true },
-    { "source": "/team/cedric-pande-7230", "destination": "/team#cedric-pande", "permanent": true },
-    { "source": "/team/lorna-nagawa-1866", "destination": "/team#lorna-nagawa", "permanent": true }
+    { "source": "/team/ruth-nagudi-2805", "destination": "/team/ruth-nagudi", "permanent": true },
+    { "source": "/team/cedric-pande-7230", "destination": "/team/cedric-pande", "permanent": true },
+    { "source": "/team/lorna-nagawa-1866", "destination": "/team/lorna-nagawa", "permanent": true }
   ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

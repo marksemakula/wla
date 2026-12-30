@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Aperture } from '../components/Aperture'
 import { CallToAction } from '../components/CallToAction'
 import { PageHero } from '../components/PageHero'
@@ -5,7 +6,7 @@ import { EMAIL, OPPORTUNITIES } from '../content/contact'
 import { TEAM, type Member } from '../content/team'
 import { usePageSetup } from '../lib/usePageSetup'
 
-function MemberCard({ slug, name, role, photo, profile }: Member) {
+function MemberTile({ slug, name, role, summary, photo, profile }: Member) {
   return (
     <article id={slug} className="member">
       <div className="member-photo">
@@ -13,14 +14,12 @@ function MemberCard({ slug, name, role, photo, profile }: Member) {
           ? <img src={photo} alt={`Portrait of ${name}`} className="photo photo-face" loading="lazy" />
           : <Aperture className="member-lens" />}
       </div>
-      <h3 className="member-name">{name}</h3>
-      <p className="member-role">{role}</p>
-      {profile && (
-        <details className="member-profile">
-          <summary className="member-summary">Read profile<span className="visually-hidden"> of {name}</span></summary>
-          {profile.map((paragraph) => <p key={paragraph} className="member-text">{paragraph}</p>)}
-        </details>
-      )}
+      <div className="member-copy">
+        <h3 className="member-name">{name}</h3>
+        <p className="member-role">{role}</p>
+        <p className="member-summary">{summary}</p>
+        {profile && <Link to={`/team/${slug}`} className="text-link">Read profile<span className="visually-hidden"> of {name}</span></Link>}
+      </div>
     </article>
   )
 }
@@ -36,7 +35,7 @@ export function TeamPage() {
         <div className="wrap">
           <h2 className="heading">Diverse backgrounds, one shared vision</h2>
           <p className="lede">The team is committed to creating a more inclusive and equitable Uganda through media and digital technology.</p>
-          <div className="members">{TEAM.map((member) => <MemberCard key={member.slug} {...member} />)}</div>
+          <div className="members">{TEAM.map((member) => <MemberTile key={member.slug} {...member} />)}</div>
         </div>
       </section>
 
