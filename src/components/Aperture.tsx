@@ -18,7 +18,7 @@ interface ApertureProps {
 
 const OPENING = '860,500 680,812 320,812 140,500 320,188 680,188'
 
-/** The lens ring from the logo, redrawn with straight blades. It can hold a black-and-white photograph. */
+/** The lens ring from the logo, redrawn with straight blades. It can hold a photograph. */
 export function Aperture({ className, photo }: ApertureProps) {
   const id = useId()
 
@@ -28,7 +28,7 @@ export function Aperture({ className, photo }: ApertureProps) {
         <>
           <clipPath id={id}><polygon points={OPENING} /></clipPath>
           <g clipPath={`url(#${id})`}>
-            <image href={photo.src} x={photo.x} y={photo.y} width={photo.width} height={photo.height} className="photo-mono" />
+            <image href={photo.src} x={photo.x} y={photo.y} width={photo.width} height={photo.height} />
           </g>
         </>
       )}

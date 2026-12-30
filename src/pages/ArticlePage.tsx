@@ -25,7 +25,7 @@ function ArticleView({ article }: { readonly article: Article }) {
             <Link to="/news" className="text-link">All news</Link>
           </div>
           <div className="split-side article-photos">
-            {photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} className="photo-mono article-photo" width="1024" height="681" loading="lazy" />)}
+            {photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} className="article-photo" width="1024" height="681" loading="lazy" />)}
           </div>
         </div>
       </article>

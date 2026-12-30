@@ -42,5 +42,5 @@ sends the addresses of the previous womenlensafrica.org site to their new pages.
 
 - Square corners on every box, flat colours only, no gradients; the only background pattern is the faint scattered lenses behind the home page projects
 - Ubuntu throughout, stored in `src/fonts`
-- Photographs of people are shown in black and white by the stylesheet; the files keep their colour
+- Photographs are shown in their natural colour
 - Brand colours come from the lens ring in the logo
