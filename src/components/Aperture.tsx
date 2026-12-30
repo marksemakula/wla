@@ -42,7 +42,7 @@ export function Aperture({ className, photo }: ApertureProps) {
         </>
       )}
       {BLADES.map((points, index) => (
-        <polygon key={points} points={points} fill={RING_COLOURS[index]} stroke="#000000" strokeWidth="12" strokeLinejoin="miter" />
+        <polygon key={points} points={points} fill={RING_COLOURS[index]} className="blade" strokeWidth="12" strokeLinejoin="miter" />
       ))}
     </svg>
   )

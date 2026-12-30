@@ -17,7 +17,7 @@ export function Header() {
       <div className="header-bar">
         <div className="wrap site-header-row">
           <Link to="/" className="home-link" aria-label={`${ORGANISATION}, home`}>
-            <Logo tone="both" />
+            <Logo tone="black" />
           </Link>
           <button
             type="button"
