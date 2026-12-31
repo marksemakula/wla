@@ -21,18 +21,19 @@ export function Footer() {
           </nav>
         </div>
         <div>
-          <h2 className="footer-heading">Follow us</h2>
-          <nav aria-label="Social media" className="footer-nav">
-            {SOCIAL_LINKS.map(({ name, url }) => <a key={name} href={url} className="footer-link" target="_blank" rel="noopener">{name}</a>)}
-          </nav>
-        </div>
-        <div>
           <h2 className="footer-heading">Contact</h2>
           <div className="footer-nav">
             <a href={`mailto:${EMAIL}`} className="footer-link">{EMAIL}</a>
             <a href={PHONE.link} className="footer-link">{PHONE.display}</a>
             <address className="footer-address">{ADDRESS.map((line) => <span key={line}>{line}</span>)}</address>
           </div>
+          <nav aria-label="Social media" className="footer-social">
+            {SOCIAL_LINKS.map(({ name, url, icon }) => (
+              <a key={name} href={url} className="social-link" target="_blank" rel="noopener" aria-label={name} title={name}>
+                <svg viewBox={`0 0 ${icon.width} 512`} className="social-icon" aria-hidden="true"><path d={icon.path} /></svg>
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
       <div className="wrap footer-base">

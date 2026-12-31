@@ -216,7 +216,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .cta-body { margin: 12px 0 0; max-width: 36em; font-size: 18px; }
 
 .site-footer { background: var(--slate); color: #FFFFFF; font-size: 16px; }
-.footer-columns { display: grid; grid-template-columns: 1.3fr 1.1fr 0.8fr 1.3fr; gap: 48px; padding-top: 72px; padding-bottom: 32px; }
+.footer-columns { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 48px 88px; padding-top: 72px; padding-bottom: 32px; }
 .site-footer .brand-logo { width: 236px; margin-bottom: 22px; }
 .footer-heading { margin: 0 0 14px; font-weight: 700; font-size: 20px; line-height: 1.5; }
 .footer-text { margin: 0; }
@@ -226,6 +226,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .footer-link:hover { color: var(--yellow); }
 .footer-address { padding: 6px 0; font-style: normal; }
 .footer-address span { display: block; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.social-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #75828A; color: #FFFFFF; }
+.social-link:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+.social-icon { display: block; width: 20px; height: 20px; fill: currentColor; }
 .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-bottom: 20px; }
 .footer-credit { display: flex; align-items: center; gap: 14px; color: #FFFFFF; text-decoration: none; }
 .footer-credit:hover { color: var(--yellow); }

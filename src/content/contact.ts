@@ -1,3 +1,5 @@
+import { INSTAGRAM, LINKEDIN, TIKTOK, WHATSAPP, YOUTUBE } from './socialIcons'
+
 export const EMAIL = 'info@womenlensafrica.org'
 export const PHONE = { display: '+256 779 895 466', link: 'tel:+256779895466' } as const
 export const ADDRESS = ['Ntinda Complex, Block C, Second Floor', 'Kampala, Uganda'] as const
@@ -11,11 +13,11 @@ export const VISITING = [
 export const YOUTUBE_CHANNEL = 'https://youtube.com/@womenlensafrica'
 
 export const SOCIAL_LINKS = [
-  { name: 'WhatsApp channel', url: 'https://whatsapp.com/channel/0029VaappRSGk1FqPr6u121k' },
-  { name: 'Instagram', url: 'https://www.instagram.com/womenlensafrica' },
-  { name: 'YouTube', url: YOUTUBE_CHANNEL },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/103590439/' },
-  { name: 'TikTok', url: 'https://vm.tiktok.com/ZMHWxDkDoLjX6-s2QDD/' },
+  { name: 'WhatsApp channel', icon: WHATSAPP, url: 'https://whatsapp.com/channel/0029VaappRSGk1FqPr6u121k' },
+  { name: 'Instagram', icon: INSTAGRAM, url: 'https://www.instagram.com/womenlensafrica' },
+  { name: 'YouTube', icon: YOUTUBE, url: YOUTUBE_CHANNEL },
+  { name: 'LinkedIn', icon: LINKEDIN, url: 'https://www.linkedin.com/company/103590439/' },
+  { name: 'TikTok', icon: TIKTOK, url: 'https://vm.tiktok.com/ZMHWxDkDoLjX6-s2QDD/' },
 ] as const
 
 export const OPPORTUNITIES = [
