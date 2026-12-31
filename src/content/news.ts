@@ -1,8 +1,7 @@
-import group from '../assets/mama-kits-group.webp'
-import handover from '../assets/mama-kits-handover.webp'
+import { MAMA_KITS_GROUP, MAMA_KITS_HANDOVER, type Photo } from './photos'
 
 interface NewsPhoto {
-  readonly src: string
+  readonly photo: Photo
   readonly alt: string
 }
 
@@ -39,8 +38,8 @@ export const ARTICLES: readonly Article[] = [
       'Emmanuel Omirambe, the NDA West Nile regional manager, cautioned the people of Alur Kingdom against taking drug concoctions that the authority has not approved.',
     ],
     photos: [
-      { src: handover, alt: 'Officials present a mama kit at the Alur Kingdom ceremony' },
-      { src: group, alt: 'Guests and kingdom officials at the Alur Kingdom ceremony' },
+      { photo: MAMA_KITS_HANDOVER, alt: 'Officials present a mama kit at the Alur Kingdom ceremony' },
+      { photo: MAMA_KITS_GROUP, alt: 'Guests and kingdom officials at the Alur Kingdom ceremony' },
     ],
   },
 ]

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { PageHero } from '../components/PageHero'
+import { Picture } from '../components/Picture'
 import { ARTICLES } from '../content/news'
 import { usePageSetup } from '../lib/usePageSetup'
 
@@ -13,7 +14,7 @@ export function NewsPage() {
         <div className="wrap projects">
           {ARTICLES.map(({ slug, title, place, date, dateLabel, summary, photos: [cover] }) => (
             <article key={slug} className="project">
-              <div className="project-photo"><img src={cover.src} alt={cover.alt} className="photo" width="1024" height="681" /></div>
+              <div className="project-photo"><Picture photo={cover.photo} alt={cover.alt} /></div>
               <div className="project-copy">
                 <p className="meta">{place}, <time dateTime={date}>{dateLabel}</time></p>
                 <h2 className="project-title"><Link to={`/news/${slug}`} className="title-link">{title}</Link></h2>

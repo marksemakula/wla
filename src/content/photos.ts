@@ -6,6 +6,10 @@ import economicEmpowerment from '../assets/economic-empowerment.webp'
 import economicEmpowermentSmall from '../assets/economic-empowerment-small.webp'
 import ourStory from '../assets/our-story.webp'
 import ourStorySmall from '../assets/our-story-small.webp'
+import mamaKitsGroup from '../assets/mama-kits-group.webp'
+import mamaKitsGroupSmall from '../assets/mama-kits-group-small.webp'
+import mamaKitsHandover from '../assets/mama-kits-handover.webp'
+import mamaKitsHandoverSmall from '../assets/mama-kits-handover-small.webp'
 import womenInLeadership from '../assets/women-in-leadership.webp'
 import womenInLeadershipSmall from '../assets/women-in-leadership-small.webp'
 import fieldwork from '../assets/fieldwork.webp'
@@ -27,3 +31,5 @@ export const ECONOMIC_EMPOWERMENT: Photo = { large: economicEmpowerment, small: 
 export const WOMEN_IN_LEADERSHIP: Photo = { large: womenInLeadership, small: womenInLeadershipSmall, largeWidth: 2200 }
 export const OUR_STORY: Photo = { large: ourStory, small: ourStorySmall, largeWidth: 2200 }
 export const FIELDWORK: Photo = { large: fieldwork, small: fieldworkSmall, largeWidth: 2048 }
+export const MAMA_KITS_GROUP: Photo = { large: mamaKitsGroup, small: mamaKitsGroupSmall, largeWidth: 2160 }
+export const MAMA_KITS_HANDOVER: Photo = { large: mamaKitsHandover, small: mamaKitsHandoverSmall, largeWidth: 2160 }

@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { PageHero } from '../components/PageHero'
+import { Picture } from '../components/Picture'
 import { ARTICLES, type Article } from '../content/news'
 import { usePageSetup } from '../lib/usePageSetup'
 import { NotFoundPage } from './NotFoundPage'
@@ -25,7 +26,7 @@ function ArticleView({ article }: { readonly article: Article }) {
             <Link to="/news" className="text-link">All news</Link>
           </div>
           <div className="split-side article-photos">
-            {photos.map(({ src, alt }) => <img key={src} src={src} alt={alt} className="article-photo" width="1024" height="681" loading="lazy" />)}
+            {photos.map(({ photo, alt }) => <div key={photo.large} className="article-photo"><Picture photo={photo} alt={alt} isLazy /></div>)}
           </div>
         </div>
       </article>
