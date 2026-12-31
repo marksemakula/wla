@@ -1,7 +1,7 @@
 /* Header and hover changes only. Nothing moves by itself. */
 @media (prefers-reduced-motion: no-preference) {
   .header-bar, .site-header-row, .brand-logo, .nav-link { transition: background-color 220ms, border-color 220ms, color 220ms, padding 220ms, width 220ms; }
-  .button, .nav-action, .project-row, .goal-link { transition: background-color 150ms, color 150ms; }
+  .button, .nav-action, .goal-link { transition: background-color 150ms, color 150ms; }
 }
 @media (max-width: 1220px) {
   .site-header .header-bar, .site-header .nav-link { transition: none; }
