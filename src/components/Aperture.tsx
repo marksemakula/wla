@@ -16,6 +16,9 @@ interface ApertureProps {
   readonly photo?: AperturePhoto
 }
 
+/** How much of the photograph's colour is kept. The home page style `.feature-photo .photo` uses the same amount. */
+const COLOUR_KEPT = 0.18
+
 const OPENING = '860,500 680,812 320,812 140,500 320,188 680,188'
 
 /** The lens ring from the logo, redrawn with straight blades. It can hold a photograph. */
@@ -27,8 +30,12 @@ export function Aperture({ className, photo }: ApertureProps) {
       {photo && (
         <>
           <clipPath id={id}><polygon points={OPENING} /></clipPath>
+          {/* Safari ignores CSS filters inside an SVG, so the filter is drawn here. */}
+          <filter id={`${id}-muted`} colorInterpolationFilters="sRGB" x="0" y="0" width="1" height="1">
+            <feColorMatrix type="saturate" values={String(COLOUR_KEPT)} />
+          </filter>
           <g clipPath={`url(#${id})`}>
-            <image href={photo.src} x={photo.x} y={photo.y} width={photo.width} height={photo.height} />
+            <image href={photo.src} x={photo.x} y={photo.y} width={photo.width} height={photo.height} filter={`url(#${id}-muted)`} />
           </g>
         </>
       )}
