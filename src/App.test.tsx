@@ -26,7 +26,7 @@ describe('site pages', () => {
   test.each([
     ['/', 'Economic Empowerment', 'Target 5.5'],
     ['/about', 'claim their rights', 'freely and safely in public life', 'Partnerships and sub-grants', 'Voice and Agency', 'expect the same of leaders'],
-    ['/projects', 'Microfinance and business development support', 'Completed', 'Community development'],
+    ['/projects', 'Microfinance and business development support', 'Complete', 'Community development'],
     ['/voice-of-youth-africa', 'Women in agribusiness', 'marginalised communities'],
     ['/impact', '2,500+', 'Stories produced and published', 'full and effective participation'],
     ['/team', 'Lukwago Joshua Morris', 'Coordinates the schedules', 'internships@womenlensafrica.org'],

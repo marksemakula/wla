@@ -58,7 +58,7 @@ export function HomePage() {
           <ul className="project-list">
             {PROJECTS.map(({ slug, title, body, status }) => (
               <li key={slug}>
-                <Link to={`/projects#${slug}`} className="project-row">
+                <Link to={`/projects#${slug}`} className="project-brief">
                   <span className="project-name">{title}</span>
                   <span className="project-body">{body}</span>
                   <ProjectStatus status={status} />
