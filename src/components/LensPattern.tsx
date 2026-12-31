@@ -21,7 +21,7 @@ const VIEW_SIZE = 480
 /** The blades are drawn on a canvas in which one lens is 980 units wide, centred on 500, 500. */
 const LENS_UNITS = 980
 
-const GREYS = ['#647C80', '#5A7175', '#60777B', '#576D71', '#5D7478', '#688084'] as const
+const GREYS = ['#44515A', '#38444C', '#3F4C54', '#344047', '#3B4850', '#48565F'] as const
 
 /** Faint greyscale lenses in the bottom right corner of the grey projects section, fading to the left and upwards. */
 export function LensPattern() {
@@ -29,11 +29,11 @@ export function LensPattern() {
     <svg aria-hidden="true" className="lens-pattern" viewBox={`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`}>
       <defs>
         {/* A copy in the background colour hides whatever lies behind the blades and leaves a thin gap around them. */}
-        <g id="lens-mask" fill="var(--teal-grey)" stroke="var(--teal-grey)" strokeWidth="50">
+        <g id="lens-mask" fill="var(--slate)" stroke="var(--slate)" strokeWidth="50">
           {BLADES.map((points) => <polygon key={points} points={points} />)}
         </g>
         <g id="lens-shape">
-          {BLADES.map((points, index) => <polygon key={points} points={points} fill={GREYS[index]} stroke="var(--teal-grey)" strokeWidth="14" />)}
+          {BLADES.map((points, index) => <polygon key={points} points={points} fill={GREYS[index]} stroke="var(--slate)" strokeWidth="14" />)}
         </g>
       </defs>
       {LENSES.map(([x, y, width, opacity]) => (
