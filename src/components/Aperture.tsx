@@ -17,7 +17,7 @@ interface ApertureProps {
 }
 
 /** How much of the photograph's colour is kept. The home page style `.feature-photo .photo` uses the same amount. */
-const COLOUR_KEPT = 0.18
+const COLOUR_KEPT = 0.07
 
 const OPENING = '860,500 680,812 320,812 140,500 320,188 680,188'
 

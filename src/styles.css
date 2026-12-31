@@ -117,7 +117,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .feature { display: grid; grid-template-columns: 1fr 1fr; color: #FFFFFF; }
 .feature-purple { background: var(--purple); }
 .feature-photo { position: relative; min-height: 460px; clip-path: polygon(0 0, 100% 0, calc(100% - 88px) 100%, 0 100%); }
-.feature-photo .photo { position: absolute; left: 0; top: 0; filter: saturate(0.18); }
+.feature-photo .photo { position: absolute; left: 0; top: 0; filter: saturate(0.07); }
 .feature-copy { align-self: center; box-sizing: border-box; max-width: 640px; padding: 72px 32px 72px 24px; }
 
 .goal { box-sizing: border-box; padding: 40px 40px 44px; background: var(--green); color: #FFFFFF; clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%); }
