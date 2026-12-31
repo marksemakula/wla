@@ -226,10 +226,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .footer-link:hover { color: var(--yellow); }
 .footer-address { padding: 6px 0; font-style: normal; }
 .footer-address span { display: block; }
-.footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.social-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #75828A; color: #FFFFFF; }
-.social-link:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
-.social-icon { display: block; width: 20px; height: 20px; fill: currentColor; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0 -11px; }
+.social-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #FFFFFF; }
+.social-link:hover { color: var(--yellow); }
+.social-icon { display: block; width: 22px; height: 22px; fill: currentColor; }
 .footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; padding-bottom: 20px; }
 .footer-credit { display: flex; align-items: center; gap: 14px; color: #FFFFFF; text-decoration: none; }
 .footer-credit:hover { color: var(--yellow); }
