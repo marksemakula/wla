@@ -236,7 +236,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .footer-credit-logo { display: block; width: auto; height: 56px; }
 
 /* Impact page: charts, map and reports */
-.sample-tag { display: inline-block; padding: 1px 8px; border: 1px solid #8A8A8A; background: #FFFFFF; color: #4A4A4A; font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: 0; vertical-align: 2px; white-space: nowrap; }
 .tabs { display: flex; flex-wrap: wrap; }
 .tab { margin: 0 -1px -1px 0; padding: 9px 16px; border: 1px solid var(--black); border-radius: 0; background: #FFFFFF; color: var(--black); font-family: var(--font); font-size: 16px; line-height: 1.4; cursor: pointer; }
 .tab:hover { background: var(--lilac); }

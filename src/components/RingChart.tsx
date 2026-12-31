@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { EVENT_TYPES, PROGRAMMES, STORY_TYPES } from '../content/sampleData'
-import { SampleTag } from './SampleTag'
 import { Tabs } from './Tabs'
 
 const SETS = {
@@ -25,7 +24,7 @@ export function RingChart() {
 
   return (
     <figure className="panel">
-      <figcaption className="panel-title">Events and stories by type <SampleTag /></figcaption>
+      <figcaption className="panel-title">Events and stories by type</figcaption>
       <Tabs label="Show" options={OPTIONS} current={current} onChange={(id) => { setCurrent(id); setActive(null) }} />
       <div className="ring-row">
         <svg viewBox="0 0 220 220" className="ring" aria-hidden="true">

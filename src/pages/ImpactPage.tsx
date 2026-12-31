@@ -3,7 +3,6 @@ import { CallToAction } from '../components/CallToAction'
 import { CoverageMap } from '../components/CoverageMap'
 import { PageHero } from '../components/PageHero'
 import { RingChart } from '../components/RingChart'
-import { SampleTag } from '../components/SampleTag'
 import { TrainingChart } from '../components/TrainingChart'
 import { WorkChart } from '../components/WorkChart'
 import { CENSUS_URL, LABOUR_SURVEY_URL } from '../content/census'
@@ -51,7 +50,7 @@ export function ImpactPage() {
           <h2 className="heading">Where we work, and the women who live there</h2>
           <p className="lede">Start with Africa, then open Uganda to compare its districts and see where our programmes run.</p>
           <CoverageMap />
-          <p className="source">Population and boundaries: <a href={CENSUS_URL} className="source-link">UBOS, National Population and Housing Census 2024</a>. Women earning an income: <a href={LABOUR_SURVEY_URL} className="source-link">UBOS, Labour Market Survey 2025</a>. Country outlines and lakes: Natural Earth.</p>
+          <p className="source">Population and boundaries: <a href={CENSUS_URL} className="source-link">UBOS, National Population and Housing Census 2024</a>. Women earning an income: <a href={LABOUR_SURVEY_URL} className="source-link">UBOS, Labour Market Survey 2025</a>. Country outlines and lakes: Natural Earth. Programme districts and numbers reached are sample figures.</p>
         </div>
       </section>
 
@@ -75,7 +74,7 @@ export function ImpactPage() {
             {ANNUAL_REPORTS.map(({ year, file, summary }) => (
               <li key={year} className="report">
                 <h3 className="report-year">{year}</h3>
-                <p className="report-summary">{summary} <SampleTag /></p>
+                <p className="report-summary">{summary}</p>
                 <a href={file} download={`Women Lens Africa sample annual report ${year}.pdf`} className="text-link">Download PDF<span className="visually-hidden"> of the {year} sample report</span></a>
               </li>
             ))}

@@ -54,7 +54,7 @@ Each large photograph has two files: the full one, about 2,200 pixels wide, and 
 
 - `src/content/sampleData.ts` holds **sample data**: the yearly, project, event, story and district
   breakdowns. Only the totals (2,500 women, 45 events, 25 stories) come from the old website. Replace the
-  figures with real records, then remove the `SampleTag` labels.
+  figures with real records, then remove the notes about sample figures in `src/pages/ImpactPage.tsx`.
 - `src/assets/reports/` holds three sample annual reports. Replace each PDF with the approved version.
 - `src/content/census.ts` and `src/content/maps/uganda.json` hold official figures from the Uganda Bureau of
   Statistics: the 2024 census and the Labour Market Survey 2025. District boundaries come from the UBOS census

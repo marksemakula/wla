@@ -28,7 +28,7 @@ describe('site pages', () => {
     ['/about', 'claim their rights', 'freely and safely in public life', 'Partnerships and sub-grants', 'Voice and Agency', 'expect the same of leaders'],
     ['/projects', 'Microfinance and business development support', 'Complete', 'Community development'],
     ['/voice-of-youth-africa', 'Women in agribusiness', 'marginalised communities'],
-    ['/impact', '2,500+', 'Stories produced and published', 'full and effective participation', 'Sample data', '23,591,128', 'Annual reports', 'annual report 2024.pdf'],
+    ['/impact', '2,500+', 'Stories produced and published', 'full and effective participation', 'breakdowns are sample data', 'numbers reached are sample figures', '23,591,128', 'Annual reports', 'annual report 2024.pdf'],
     ['/team', 'Lukwago Joshua Morris', 'Coordinates the schedules', 'internships@womenlensafrica.org'],
     ['/team/cedric-pande', 'Uganda Christian University', 'Programme Manager'],
     ['/team/nathan-ochige', 'could not be found'],

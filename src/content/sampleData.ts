@@ -4,7 +4,7 @@ import report2025 from '../assets/reports/wla-sample-annual-report-2025.pdf'
 
 /* SAMPLE DATA. Replace every figure in this file with the organisation's own records before launch.
    Only the totals are real: 2,500 women trained, 45 events and 25 stories, as reported on the old website.
-   The split by year, project, type and district is invented, and the page labels it as sample data. */
+   The split by year, project, type and district is invented, and notes in ImpactPage.tsx say so. */
 
 export interface Series {
   readonly name: string

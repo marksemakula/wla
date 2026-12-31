@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { PROGRAMMES, TRAINED_BY_YEAR } from '../content/sampleData'
-import { SampleTag } from './SampleTag'
 
 const sum = (counts: readonly number[]) => counts.reduce((total, count) => total + count, 0)
 const TOTALS = PROGRAMMES.map((_, index) => sum(TRAINED_BY_YEAR.map(({ counts }) => counts[index])))
@@ -13,7 +12,7 @@ export function TrainingChart() {
 
   return (
     <figure className="panel">
-      <figcaption className="panel-title">Women trained each year <SampleTag /></figcaption>
+      <figcaption className="panel-title">Women trained each year</figcaption>
       <p className="panel-hint">Choose a project to see it on its own.</p>
       <div className="years">
         {TRAINED_BY_YEAR.map(({ year, counts }) => (

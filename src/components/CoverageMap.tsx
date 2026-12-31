@@ -3,7 +3,6 @@ import { NATIONAL, WORK_BY_REGION } from '../content/census'
 import africa from '../content/maps/africa.json'
 import uganda from '../content/maps/uganda.json'
 import { PLACES } from '../content/sampleData'
-import { SampleTag } from './SampleTag'
 import { Tabs } from './Tabs'
 
 type District = (typeof uganda.districts)[number]
@@ -78,7 +77,7 @@ function DistrictFacts({ district }: { readonly district: District }) {
         <div className="record-row"><dt>Women earning, sub-region</dt><dd className="record-value">{oneDecimal(PAID_WORK.get(district.region) ?? 0)}</dd></div>
         <div className="record-row"><dt>Households in subsistence</dt><dd className="record-value">{oneDecimal(percent(district.subsistence, district.households))}</dd></div>
       </dl>
-      <p className="map-programmes"><strong>Our programmes</strong> <SampleTag /></p>
+      <p className="map-programmes"><strong>Our programmes</strong></p>
       {place
         ? <p className="plain">{place.reached} women reached through {place.programmes.join(', ')}.</p>
         : <p className="plain">No programme here yet.</p>}
@@ -96,7 +95,7 @@ function CountryFacts({ onOpen }: { readonly onOpen: () => void }) {
         <div className="record-row"><dt>Share of population</dt><dd className="record-value">{oneDecimal(percent(NATIONAL.women, NATIONAL.people))}</dd></div>
         <div className="record-row"><dt>Women aged 18 to 30</dt><dd className="record-value">{oneDecimal(percent(NATIONAL.youngWomen, NATIONAL.women))}</dd></div>
         <div className="record-row"><dt>Women earning an income</dt><dd className="record-value">{oneDecimal(NATIONAL.paidWork)}</dd></div>
-        <div className="record-row"><dt>Programme districts <SampleTag /></dt><dd className="record-value">{PLACES.length}</dd></div>
+        <div className="record-row"><dt>Programme districts</dt><dd className="record-value">{PLACES.length}</dd></div>
       </dl>
       <button type="button" className="button button-black map-open" onClick={onOpen}>Explore the districts</button>
     </>
@@ -160,7 +159,7 @@ export function CoverageMap() {
           {tip && <div className="map-tip" style={{ left: tip.x, top: tip.y }}><strong>{tip.title}</strong>{tip.text && <span>{tip.text}</span>}</div>}
           {view === 'uganda' && (
             <div className="map-legend">
-              <p className="map-legend-title">{measure.note} {measureId === 'programmes' && <SampleTag />}</p>
+              <p className="map-legend-title">{measure.note}</p>
               <ul className="legend">
                 {measure.bands.map((band, index) => <li key={band}><span className="swatch" style={{ background: SHADES[index] }} />{band}</li>)}
                 <li><svg viewBox="-8 -9 16 18" className="legend-pin" aria-hidden="true"><path d="M0 -8L7 -4L7 4L0 8L-7 4L-7 -4Z" className="pin-mark" /></svg>Programme district</li>
